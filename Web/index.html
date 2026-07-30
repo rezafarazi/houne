@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دانلود ریلز اینستاگرام | Houne | دانلود سریع و رایگان</title>
-    <meta name="description" content="Houne یک ابزار ساده و سریع برای دانلود ریلز و ویدیوهای اینستاگرام است. لینک را وارد کنید و فایل موردنظر را دریافت کنید.">
-    <meta name="keywords" content="دانلود ریلز اینستاگرام, دانلود ویدیو اینستاگرام, دانلود ریلز, اینستاگرام دانلود, ریلز دانلود">
+    <title>دانلود ریلز اینستاگرام و ویدیوی یوتیوب | Houne | دانلود سریع و رایگان</title>
+    <meta name="description" content="Houne یک ابزار ساده و سریع برای دانلود ریلز و ویدیوهای اینستاگرام و ویدیوهای یوتیوب با کیفیت دلخواه است. لینک را وارد کنید و فایل موردنظر را دریافت کنید.">
+    <meta name="keywords" content="دانلود ریلز اینستاگرام, دانلود ویدیو اینستاگرام, دانلود ویدیو یوتیوب, دانلود از یوتیوب, دانلود با کیفیت دلخواه, ریلز دانلود">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="دانلود ریلز اینستاگرام | Houne">
-    <meta property="og:description" content="با Houne ریلز و ویدیوهای اینستاگرام را سریع و رایگان دانلود کنید.">
+    <meta property="og:title" content="دانلود ریلز اینستاگرام و ویدیوی یوتیوب | Houne">
+    <meta property="og:description" content="با Houne ریلز و ویدیوهای اینستاگرام و ویدیوهای یوتیوب را با کیفیت دلخواه، سریع و رایگان دانلود کنید.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="images/logo.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -98,6 +98,38 @@
             box-shadow: 0 0 0 4px rgba(47, 111, 230, 0.16);
         }
 
+        .quality-select {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 8px 8px 18px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--surface-2);
+        }
+
+        .quality-select.visible {
+            display: flex;
+        }
+
+        .quality-select label {
+            font-size: 0.9rem;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .quality-select select {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            padding: 6px 4px;
+            outline: none;
+            cursor: pointer;
+        }
+
         button {
             border: none;
             background: linear-gradient(135deg, var(--text), var(--primary-dark));
@@ -115,6 +147,24 @@
             margin-top: 14px;
             font-size: 0.95rem;
             color: var(--muted);
+        }
+
+        .platform-badges {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .platform-badge {
+            background: var(--accent);
+            border: 1px solid var(--border);
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
         }
 
         .modal-overlay {
@@ -278,6 +328,7 @@
             .features { grid-template-columns: 1fr; }
             form { flex-direction: column; }
             button { width: 100%; }
+            .quality-select { width: 100%; justify-content: space-between; }
             .promo-card { flex-direction: column; align-items: flex-start; }
         }
     </style>
@@ -285,15 +336,30 @@
 <body>
     <main>
         <section class="hero" aria-labelledby="hero-title">
-            <h1 id="hero-title">دانلود ریلز اینستاگرام با سریع‌ترین روش</h1>
-            <p>در Houne می‌توانید لینک ریلز یا ویدیوهای اینستاگرام را وارد کنید و فایل موردنظر را در کوتاه‌ترین زمان دریافت کنید. این ابزار برای کاربران ساده، سریع و بدون پیچیدگی طراحی شده است.</p>
+            <h1 id="hero-title">دانلود ریلز اینستاگرام و ویدیوی یوتیوب با سریع‌ترین روش</h1>
+            <p>در Houne می‌توانید لینک ریلز و ویدیوهای اینستاگرام یا ویدیوهای یوتیوب را وارد کنید، کیفیت دلخواه‌تان را انتخاب کنید و فایل موردنظر را در کوتاه‌ترین زمان دریافت کنید. این ابزار برای کاربران ساده، سریع و بدون پیچیدگی طراحی شده است.</p>
 
             <div class="card">
-                <form action="downloader.php" method="post" id="download-form">
-                    <input type="text" name="url" placeholder="لینک ریلز یا ویدیو اینستاگرام را اینجا وارد کنید" required>
+                <form action="download.php" method="post" id="download-form">
+                    <input style="text-align: left;" type="text" name="url" id="url-input" placeholder="لینک ریلز اینستاگرام یا ویدیوی یوتیوب را اینجا وارد کنید" required>
+                    <div class="quality-select" id="quality-wrapper">
+                        <label for="quality-select">کیفیت:</label>
+                        <select name="quality" id="quality-select">
+                            <option value="best">بهترین کیفیت</option>
+                            <option value="1080">1080p</option>
+                            <option value="720">720p</option>
+                            <option value="480">480p</option>
+                            <option value="360">360p</option>
+                            <option value="240">240p</option>
+                        </select>
+                    </div>
                     <button type="submit">دانلود فایل</button>
                 </form>
-                <div class="hint">مثال: https://www.instagram.com/reel/.... یا https://www.instagram.com/p/....</div>
+                <div class="hint">مثال: https://www.instagram.com/reel/.... یا https://www.youtube.com/watch?v=....</div>
+                <div class="platform-badges">
+                    <span class="platform-badge">اینستاگرام</span>
+                    <span class="platform-badge">یوتیوب · با انتخاب کیفیت</span>
+                </div>
             </div>
         </section>
     </main>
@@ -302,7 +368,7 @@
         <div class="modal-box">
             <img class="modal-image" src="https://hamsadeapp.ir/Website/images/image8.png" alt="تصویر محصول همساده">
             <h3 id="modal-title">همساده را بهتر بشناس</h3>
-            <p>برای مدیریت هوشمند ساختمان، هماهنگی بهتر بین مالکان، ساکنان و مدیران و تجربه‌ای ساده‌تر و حرفه‌ای‌تر، همساده انتخابی مطمئن است.</p>            
+            <p>برای مدیریت هوشمند ساختمان، هماهنگی بهتر بین مالکان، ساکنان و مدیران و تجربه‌ای ساده‌تر و حرفه‌ای‌تر، همساده انتخابی مطمئن است.</p>
             <div class="modal-actions">
                 <button type="button" class="btn-secondary" id="close-modal">رد کردن</button>
                 <a href="https://cafebazaar.ir/app/ir.izino.hamsade" target="_blank" rel="noopener noreferrer" class="btn-primary">دانلود از کافه بازار</a>
@@ -314,6 +380,23 @@
         const form = document.getElementById('download-form');
         const modal = document.getElementById('promo-modal');
         const closeBtn = document.getElementById('close-modal');
+        const urlInput = document.getElementById('url-input');
+        const qualityWrapper = document.getElementById('quality-wrapper');
+
+        function isYoutubeUrl(value) {
+            return /(^|\.)youtube\.com\/|youtu\.be\//i.test(value);
+        }
+
+        function toggleQualitySelect() {
+            if (isYoutubeUrl(urlInput.value.trim())) {
+                qualityWrapper.classList.add('visible');
+            } else {
+                qualityWrapper.classList.remove('visible');
+            }
+        }
+
+        urlInput.addEventListener('input', toggleQualitySelect);
+        toggleQualitySelect();
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();
